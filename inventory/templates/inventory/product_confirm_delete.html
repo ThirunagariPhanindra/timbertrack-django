@@ -1,0 +1,8 @@
+{% extends "inventory/base.html" %}
+{% block content %}
+<div class="panel">
+  <h1>Delete product</h1>
+  <p>Are you sure you want to delete <strong>{{ product.name }}</strong>?</p>
+  <form method="post">{% csrf_token %}<button class="danger" type="submit">Yes, delete</button> <a class="btn" href="{% url 'product_list' %}">Cancel</a></form>
+</div>
+{% endblock %}

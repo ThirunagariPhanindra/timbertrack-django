@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}TimberTrack{% endblock %}</title>
+  <style>
+    :root { font-family: Inter, Arial, sans-serif; color: #202820; background: #f4f6f2; }
+    body { margin: 0; }
+    header { background: #183b2b; color: white; padding: 18px max(5vw, 20px); display:flex; justify-content:space-between; align-items:center; }
+    header a { color:white; text-decoration:none; }
+    main { max-width: 1050px; margin: 32px auto; padding: 0 18px; }
+    .panel { background:white; border:1px solid #e1e7df; border-radius:14px; padding:22px; box-shadow:0 5px 20px #183b2b0a; }
+    .stats { display:flex; gap:14px; margin:18px 0; flex-wrap:wrap; }
+    .stat { background:#e8f0e9; padding:14px 18px; border-radius:10px; min-width:150px; }
+    .stat strong { display:block; font-size:24px; margin-top:5px; }
+    input, textarea { width:100%; box-sizing:border-box; padding:11px; border:1px solid #cbd5cb; border-radius:8px; margin:6px 0 14px; font:inherit; }
+    button, .btn { display:inline-block; background:#24613f; color:white; border:0; border-radius:8px; padding:10px 15px; text-decoration:none; cursor:pointer; font:inherit; }
+    .muted { color:#667267; } .actions a { margin-right:10px; }
+    table { width:100%; border-collapse:collapse; margin-top:15px; }
+    th,td { text-align:left; padding:12px 9px; border-bottom:1px solid #e8ece7; }
+    th { color:#536154; font-size:13px; text-transform:uppercase; }
+    .message { padding:10px; background:#e8f5e9; border-radius:8px; }
+    .danger { background:#a33333; } label { font-weight:600; }
+    @media(max-width:650px){ table {font-size:13px;} th,td{padding:8px 4px;} }
+  </style>
+</head>
+<body>
+<header>
+  <a href="{% url 'product_list' %}"><strong>TimberTrack</strong> · Inventory</a>
+  <span>{{ request.user.username }} · <a href="{% url 'logout' %}">Log out</a></span>
+</header>
+<main>
+  {% for message in messages %}<p class="message">{{ message }}</p>{% endfor %}
+  {% block content %}{% endblock %}
+</main>
+</body>
+</html>

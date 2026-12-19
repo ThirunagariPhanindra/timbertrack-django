@@ -1,0 +1,5 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Login · TimberTrack</title>
+<style>body{font-family:Arial;background:#f4f6f2;display:grid;place-items:center;min-height:100vh;margin:0}.box{background:white;padding:30px;border-radius:14px;width:min(360px,85vw)}input{box-sizing:border-box;width:100%;padding:11px;margin:8px 0 16px;border:1px solid #ccd5cc;border-radius:7px}button{background:#24613f;color:white;border:0;border-radius:7px;padding:11px 18px;width:100%;cursor:pointer}</style></head>
+<body><div class="box"><h1>TimberTrack</h1><p>Sign in to manage timber inventory.</p>
+<form method="post">{% csrf_token %}{{ form.as_p }}<button type="submit">Sign in</button></form></div></body></html>
